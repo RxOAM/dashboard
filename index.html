@@ -13,11 +13,12 @@
     --grid: #eceef0;
     --text-primary: #191919;
     --text-secondary: #5f6368;
-    --series-1: #257de0;
+    --series-1: #0b4ea2;
     --track: #eef1f4;
-    --accent-soft: #e8f1fc;
-    --seq-1: #84b9f3; --seq-2: #519ced; --seq-3: #2370cd; --seq-4: #0f4a96;
-    --resp-yes: #1b64be; --resp-maybe: #84b9f3; --resp-unsure: #c9ccd1; --resp-no: #ec4647;
+    --brand-blue: #0b4ea2; --brand-green: #66cc00; --link: #0b4ea2;
+    --accent-soft: #f0f9e6;
+    --seq-1: #8dbde6; --seq-2: #4f9ad8; --seq-3: #1f6cc0; --seq-4: #0b4ea2;
+    --resp-yes: #0b4ea2; --resp-maybe: #4f9ad8; --resp-unsure: #d3d5d9; --resp-no: #e0574f;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -28,18 +29,21 @@
       --grid: #26282a;
       --text-primary: #efefef;
       --text-secondary: #9c9c9c;
-      --series-1: #338ced;
+      --series-1: #5b9be6;
       --track: #26292d;
-      --accent-soft: #16263a;
-      --seq-1: #1757ac; --seq-2: #2370cd; --seq-3: #338ced; --seq-4: #84b9f3;
-      --resp-yes: #84b9f3; --resp-maybe: #2370cd; --resp-unsure: #55595f; --resp-no: #eb6263;
+      --link: #7fb6f2;
+      --accent-soft: #1b2914;
+      --seq-1: #1f5fa8; --seq-2: #2f6fc4; --seq-3: #5b9be6; --seq-4: #9cc6f4;
+      --resp-yes: #7fb6f2; --resp-maybe: #2f6fc4; --resp-unsure: #45484d; --resp-no: #eb6263;
     }
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--surface-0); color: var(--text-primary);
     font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    border-top: 6px solid var(--brand-green);
   }
+  a { color: var(--link); }
   main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 48px; }
   header { display: flex; gap: 24px; align-items: center; }
   header .logo { flex: 0 0 auto; width: 150px; height: auto; background: #fff; border-radius: 10px; padding: 6px; }
@@ -50,7 +54,7 @@
   .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 24px 0 8px; list-style: none; padding: 0; }
   .phases li { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--text-secondary); }
   .phases li strong { display: block; color: var(--text-primary); font-size: 14px; }
-  .phases li.current { border-color: var(--series-1); background: var(--accent-soft); }
+  .phases li.current { border-color: var(--brand-green); border-left: 5px solid var(--brand-green); background: var(--accent-soft); }
   .phases li.current .tag { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--text-primary); }
 
   section { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 22px 22px 16px; margin-top: 20px; }
@@ -102,6 +106,9 @@
   .about h2 { color: var(--text-primary); }
   .about ul { padding-left: 18px; margin: 8px 0 0; }
 
+  footer.contact { margin-top: 20px; padding: 18px 22px; border-radius: 12px; background: var(--surface-1); border: 1px solid var(--border); border-left: 5px solid var(--brand-blue); font-size: 15px; }
+  footer.contact h2 { font-size: 17px; margin: 0 0 6px; }
+  footer.contact p { margin: 4px 0; }
   #tooltip {
     position: fixed; pointer-events: none; z-index: 10; max-width: 280px;
     background: var(--text-primary); color: var(--surface-1);
@@ -127,7 +134,7 @@
     <img class="logo" src="logo.jpg" alt="RxOAM: Rural Pharmacist Outreach and Access to Medicine logo">
     <div>
     <h1>R<sub>x</sub>OAM Pharmacy: community engagement and support</h1>
-    <p>Rural Pharmacist Outreach and Access to Medicines is a pharmacist-led mobile pharmacy for underserved communities in Northern Alberta, built to provide everyday preventive care and to follow residents during wildfire evacuations. This page reports what we have heard from rural residents and health care providers so far.</p>
+    <p>Rural Pharmacist Outreach and Access to Medicine is a pharmacist-led mobile pharmacy for underserved communities in Northern Alberta, built to provide everyday preventive care and to follow residents during wildfire evacuations. This page reports what we have heard from rural residents and health care providers so far.</p>
     <div class="meta" id="updated"></div>
     </div>
   </header>
@@ -182,6 +189,12 @@
       <li>This page is updated quarterly.</li>
     </ul>
   </section>
+
+  <footer class="contact" id="contact" hidden>
+    <h2 id="contact-title">More information</h2>
+    <p id="contact-person"></p>
+    <p id="contact-links"></p>
+  </footer>
 </main>
 <div id="tooltip" role="tooltip"></div>
 <script type="text/csv" id="embedded-data">
@@ -229,6 +242,16 @@ period,section,metric,category,value,denominator,format,note
 const DATA_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSfA4EnR4W4zV5bd6fy1IolfgkLvJvGw8txaRPQU68FgwwdxI_U8mg7aM7Tc1F75s3n2Q-6yF0hB2hY/pub?output=csv";
 const FALLBACK_URL = "data.csv";
 const MIN_N = 10;
+
+/* Contact details shown at the bottom of the page. Leave a value as "" to hide it. */
+const CONTACT = {
+  name: "",
+  email: "roamrx@ualberta.ca",
+  phone: "780-492-5098",
+  links: [
+    ["Visit the RxOAM Pharmacy website: rxoampharmacy.ca", "https://rxoampharmacy.ca"],
+  ]
+};
 
 const PHASES = [
   ["Year 0", "Assess and build", "Needs assessment, co-design, vehicle build, approvals"],
@@ -414,6 +437,13 @@ function renderPhases(idx) {
 /* ---------- Main ---------- */
 (async function () {
   document.getElementById("min-n").textContent = MIN_N;
+  {
+    const person = [CONTACT.name && esc(CONTACT.name), CONTACT.email && `<a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>`, CONTACT.phone && `<a href="tel:+1${CONTACT.phone.replace(/\D/g, "")}">${esc(CONTACT.phone)}</a>`].filter(Boolean).join(" · ");
+    const links = CONTACT.links.filter(l => l[1]).map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join(" · ");
+    if (person) { document.getElementById("contact-person").innerHTML = "Questions about RxOAM: " + person; document.getElementById("contact-title").textContent = "Contact and more information"; }
+    if (links) document.getElementById("contact-links").innerHTML = links;
+    if (person || links) document.getElementById("contact").hidden = false;
+  }
   let rows;
   try { rows = await loadData(); }
   catch (e) {

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RxOAM Pharmacy: community engagement and support</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface-0: #f6f7f8;
+    --surface-1: #ffffff;
+    --border: #e3e5e8;
+    --grid: #eceef0;
+    --text-primary: #191919;
+    --text-secondary: #5f6368;
+    --series-1: #257de0;
+    --track: #eef1f4;
+    --accent-soft: #e8f1fc;
+    --seq-1: #84b9f3; --seq-2: #519ced; --seq-3: #2370cd; --seq-4: #0f4a96;
+    --resp-yes: #1b64be; --resp-maybe: #84b9f3; --resp-unsure: #c9ccd1; --resp-no: #ec4647;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface-0: #111213;
+      --surface-1: #191919;
+      --border: #2c2e31;
+      --grid: #26282a;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --series-1: #338ced;
+      --track: #26292d;
+      --accent-soft: #16263a;
+      --seq-1: #1757ac; --seq-2: #2370cd; --seq-3: #338ced; --seq-4: #84b9f3;
+      --resp-yes: #84b9f3; --resp-maybe: #2370cd; --resp-unsure: #55595f; --resp-no: #eb6263;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--surface-0); color: var(--text-primary);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 48px; }
+  header h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--text-secondary); max-width: 720px; }
+  .meta { margin-top: 10px; font-size: 14px; color: var(--text-secondary); }
+
+  .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 24px 0 8px; list-style: none; padding: 0; }
+  .phases li { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--text-secondary); }
+  .phases li strong { display: block; color: var(--text-primary); font-size: 14px; }
+  .phases li.current { border-color: var(--series-1); background: var(--accent-soft); }
+  .phases li.current .tag { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--text-primary); }
+
+  section { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 22px 22px 16px; margin-top: 20px; }
+  section h2 { font-size: 19px; margin: 0 0 4px; }
+  section > p.lede { margin: 0 0 18px; color: var(--text-secondary); font-size: 15px; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .tile { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .tile .label { font-size: 14px; color: var(--text-secondary); }
+  .tile .value { font-size: 40px; font-weight: 650; line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .tile .sub { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+  .bars { display: grid; gap: 14px; }
+  .bar-row { display: grid; grid-template-columns: minmax(180px, 2fr) 3fr; gap: 14px; align-items: center; }
+  .bar-label { font-size: 15px; }
+  .bar-label .n { display: block; font-size: 13px; color: var(--text-secondary); }
+  .bar-wrap { display: flex; align-items: center; gap: 10px; }
+  .bar-track { position: relative; flex: 1; height: 22px; background: var(--track); border-radius: 4px; }
+  .bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; background: var(--series-1); }
+  .bar-hit { position: absolute; inset: -6px 0; cursor: default; outline: none; }
+  .bar-hit:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; border-radius: 4px; }
+  .bar-value { width: 52px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .axis { display: grid; grid-template-columns: minmax(180px, 2fr) 3fr; gap: 14px; margin-top: 6px; }
+  .axis-ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-right: 62px; }
+
+  .stack-q { margin-bottom: 20px; }
+  .stack-q .q { font-size: 15px; margin-bottom: 6px; }
+  .stack-q .q .n { color: var(--text-secondary); font-size: 13px; }
+  .stack { display: flex; gap: 2px; height: 26px; }
+  .stack .seg { position: relative; height: 100%; outline: none; }
+  .stack .seg:first-child { border-radius: 4px 0 0 4px; }
+  .stack .seg:last-child { border-radius: 0 4px 4px 0; }
+  .stack .seg:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+  .stack-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 13px; color: var(--text-secondary); }
+  .stack-legend b { color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .summary-line { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+  .two-col { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; }
+  .two-col h3 { font-size: 15px; margin: 0 0 12px; }
+  .footnote { font-size: 13px; color: var(--text-secondary); margin-top: 14px; }
+
+  details { margin-top: 16px; font-size: 14px; }
+  summary { cursor: pointer; color: var(--text-secondary); }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .about { font-size: 14px; color: var(--text-secondary); }
+  .about h2 { color: var(--text-primary); }
+  .about ul { padding-left: 18px; margin: 8px 0 0; }
+
+  #tooltip {
+    position: fixed; pointer-events: none; z-index: 10; max-width: 280px;
+    background: var(--text-primary); color: var(--surface-1);
+    font-size: 13px; line-height: 1.4; padding: 8px 10px; border-radius: 6px;
+    opacity: 0; transition: opacity .08s;
+  }
+  #tooltip strong { display: block; }
+  .error { color: var(--text-secondary); font-size: 14px; }
+
+  @media (max-width: 720px) {
+    .phases { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .bar-row, .axis { grid-template-columns: 1fr; gap: 6px; }
+    .axis > :first-child { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>R<sub>x</sub>OAM Pharmacy: community engagement and support</h1>
+    <p>Rural Pharmacist Outreach and Access to Medicines is a pharmacist-led mobile pharmacy for underserved communities in Northern Alberta, built to provide everyday preventive care and to follow residents during wildfire evacuations. This page reports what we have heard from rural residents and health care providers so far.</p>
+    <div class="meta" id="updated"></div>
+  </header>
+
+  <ol class="phases" id="phases" aria-label="Project phases"></ol>
+
+  <section aria-labelledby="h-engagement">
+    <h2 id="h-engagement">Who we have heard from</h2>
+    <p class="lede">Participation in the community needs assessment, all rural Alberta.</p>
+    <div class="tiles" id="engagement"></div>
+  </section>
+
+  <section aria-labelledby="h-support">
+    <h2 id="h-support">Support for a mobile pharmacy</h2>
+    <p class="lede">How survey respondents answered, by group. Every response option is shown.</p>
+    <div id="support"></div>
+    <details><summary>View as table</summary><div id="support-table"></div></details>
+  </section>
+
+  <section aria-labelledby="h-hcp">
+    <h2 id="h-hcp">What health care providers told us</h2>
+    <p class="lede" id="hcp-lede">Themes in providers' first reactions to the proposed model.</p>
+    <div class="bars" id="hcp-views"></div>
+    <p class="footnote">Open-ended answers, grouped into themes by the research team. One answer can touch on more than one theme, so the counts add up to more than the number of providers who answered.</p>
+    <details><summary>View as table</summary><div id="hcp-table"></div></details>
+  </section>
+
+  <section aria-labelledby="h-need">
+    <h2 id="h-need">Why rural communities need it</h2>
+    <p class="lede">The access gap RxOAM is designed to close.</p>
+    <div class="two-col">
+      <div>
+        <h3>Drive time from rural communities to the nearest pharmacy</h3>
+        <div class="bars" id="access"></div>
+        <p class="footnote" id="access-note"></p>
+      </div>
+      <div>
+        <h3>During disasters</h3>
+        <div class="tiles" id="disaster"></div>
+      </div>
+    </div>
+    <details><summary>View as table</summary><div id="need-table"></div></details>
+  </section>
+
+  <section class="about" aria-labelledby="h-about">
+    <h2 id="h-about">About these numbers</h2>
+    <ul>
+      <li>Figures are preliminary and will change as data collection and analysis continue.</li>
+      <li>All results are aggregated across rural Alberta. No individual community or person is identified.</li>
+      <li>Survey questions were optional, so the number of people who answered (n) differs from one measure to the next.</li>
+      <li>Percentages based on fewer than <span id="min-n"></span> respondents are not shown.</li>
+      <li>This page is updated quarterly.</li>
+    </ul>
+  </section>
+</main>
+<div id="tooltip" role="tooltip"></div>
+<script type="text/csv" id="embedded-data">
+period,section,metric,category,value,denominator,format,note
+2026-Q3,status,Current phase (0 = Year 0; 1 = Year 1; 2 = Years 2 to 3; 3 = Years 4 to 5),,0,,index,
+2026-Q3,engagement,Rural residents surveyed,,172,,count,Needs assessment survey
+2026-Q3,engagement,Rural residents interviewed,,42,,count,Follow-up interviews
+2026-Q3,engagement,Health care providers surveyed,,127,,count,"Pharmacists, family physicians and nurses"
+2026-Q3,engagement,Health care providers interviewed,,17,,count,
+2026-Q3,engagement,Communities that have invited RxOAM,,,,count,Leave blank until reported
+2026-Q3,engagement,Community co-design sessions held,,,,count,Leave blank until reported
+2026-Q3,engagement,Partner organizations,,,,count,Leave blank until reported
+2026-Q3,support,Residents: could you see a mobile pharmacy working in your community?,Yes,53,147,count,
+2026-Q3,support,Residents: could you see a mobile pharmacy working in your community?,Maybe,48,147,count,
+2026-Q3,support,Residents: could you see a mobile pharmacy working in your community?,Unsure,16,147,count,
+2026-Q3,support,Residents: could you see a mobile pharmacy working in your community?,No,30,147,count,
+2026-Q3,support,Residents: would you use a mobile pharmacy if it came to your community?,Yes,37,147,count,
+2026-Q3,support,Residents: would you use a mobile pharmacy if it came to your community?,Maybe,45,147,count,
+2026-Q3,support,Residents: would you use a mobile pharmacy if it came to your community?,Unsure,16,147,count,
+2026-Q3,support,Residents: would you use a mobile pharmacy if it came to your community?,No,49,147,count,
+2026-Q3,support,Health care providers: could you see a mobile pharmacy working in your community?,Yes,12,65,count,
+2026-Q3,support,Health care providers: could you see a mobile pharmacy working in your community?,Maybe or unsure,22,65,count,
+2026-Q3,support,Health care providers: could you see a mobile pharmacy working in your community?,No,31,65,count,
+2026-Q3,hcp_views,Great idea,,28,56,count,
+2026-Q3,hcp_views,Has potential,,5,56,count,
+2026-Q3,hcp_views,Not needed in their community,,11,56,count,
+2026-Q3,hcp_views,Mobile is not the answer; change the funding model for rural pharmacy,,9,56,count,
+2026-Q3,hcp_views,Concern about business impact in routine care but sees a role in disaster response,,4,56,count,
+2026-Q3,hcp_views,Concern about competition,,4,56,count,
+2026-Q3,hcp_views,Sustainability concern,,3,56,count,
+2026-Q3,hcp_views,Staffing could be challenging,,1,56,count,
+2026-Q3,hcp_views,Security concerns,,1,56,count,
+2026-Q3,access,Under 15 minutes,,27.6,1236,percent,Drive time from rural community to nearest pharmacy
+2026-Q3,access,15 to 30 minutes,,34.0,1236,percent,Drive time from rural community to nearest pharmacy
+2026-Q3,access,30 to 60 minutes,,26.7,1236,percent,Drive time from rural community to nearest pharmacy
+2026-Q3,access,Over 60 minutes,,11.7,1236,percent,Drive time from rural community to nearest pharmacy
+2026-Q3,disaster,Residents who could not get pharmacy services or medications during an emergency,,22,149,count_of,
+2026-Q3,disaster,"Of those, residents who went without their medications",,15,22,count_of,
+</script>
+
+<script>
+/* ---------- Settings ----------
+   DATA_URL: paste the "Publish to web" CSV link of the Google Sheet here.
+   If it is empty or cannot be reached, the page uses data.csv next to this file. */
+const DATA_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSfA4EnR4W4zV5bd6fy1IolfgkLvJvGw8txaRPQU68FgwwdxI_U8mg7aM7Tc1F75s3n2Q-6yF0hB2hY/pub?output=csv";
+const FALLBACK_URL = "data.csv";
+const MIN_N = 10;
+
+const PHASES = [
+  ["Year 0", "Assess and build", "Needs assessment, co-design, vehicle build, approvals"],
+  ["Year 1", "Launch", "Proof of concept in 4 to 5 invited communities"],
+  ["Years 2 to 3", "Refine and test", "Health and economic outcomes"],
+  ["Years 4 to 5", "Expand and transition", "More communities, costed remuneration proposal"]
+];
+
+/* ---------- CSV parsing ---------- */
+function parseCSV(text) {
+  const rows = []; let row = [], field = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') q = false;
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); rows.push(row); row = []; field = "";
+    } else field += c;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  return rows.filter(r => r.some(v => v.trim() !== ""))
+    .map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || "").trim()])));
+}
+
+async function loadData() {
+  for (const url of [DATA_URL, FALLBACK_URL].filter(Boolean)) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (res.ok) return parseCSV(await res.text());
+    } catch (e) { /* try the next source */ }
+  }
+  const embedded = document.getElementById("embedded-data");
+  if (embedded) return parseCSV(embedded.textContent.trim());
+  throw new Error("No data source could be loaded.");
+}
+
+/* ---------- Helpers ---------- */
+const fmtInt = n => Math.round(n).toLocaleString("en-CA");
+const fmtPct = (n, raw) => (raw !== undefined ? raw : (Number.isInteger(n) ? n : n.toFixed(1))) + "%";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const periodLabel = p => { const m = /^(\d{4})-?Q([1-4])$/i.exec(p); return m ? `Q${m[2]} ${m[1]}` : p; };
+
+/* Latest reported value of each metric, in the order metrics first appear in the sheet. */
+function latest(rows) {
+  const order = [], byKey = new Map();
+  for (const r of rows) {
+    const key = r.section + "|" + r.metric + "|" + (r.category || "");
+    if (!byKey.has(key)) { order.push(key); byKey.set(key, []); }
+    if (r.value !== "") byKey.get(key).push(r);
+  }
+  return order.map(k => {
+    const hist = byKey.get(k).sort((a, b) => a.period.localeCompare(b.period));
+    if (!hist.length) return null;
+    const cur = hist[hist.length - 1], prev = hist[hist.length - 2];
+    return { ...cur, raw: cur.value, value: +cur.value, denominator: cur.denominator === "" ? null : +cur.denominator,
+             prev: prev ? +prev.value : null, prevPeriod: prev ? prev.period : null };
+  }).filter(Boolean);
+}
+const suppressed = m => (m.format === "percent" || m.format === "count_of" || m.section === "support" || m.section === "hcp_views") && m.denominator !== null && m.denominator < MIN_N;
+const pctOf = (v, d) => fmtPct(Math.round(1000 * v / d) / 10);
+
+/* ---------- Tooltip ---------- */
+const tip = document.getElementById("tooltip");
+function bindTip(el, html) {
+  const show = e => {
+    tip.innerHTML = html; tip.style.opacity = 1;
+    const r = el.getBoundingClientRect();
+    const x = e && e.clientX ? e.clientX : r.left + r.width / 2;
+    const y = e && e.clientY ? e.clientY : r.top;
+    const w = tip.offsetWidth;
+    tip.style.left = Math.min(window.innerWidth - w - 8, Math.max(8, x - w / 2)) + "px";
+    tip.style.top = (y - tip.offsetHeight - 12) + "px";
+  };
+  const hide = () => { tip.style.opacity = 0; };
+  el.addEventListener("mousemove", show); el.addEventListener("mouseleave", hide);
+  el.addEventListener("focus", () => show()); el.addEventListener("blur", hide);
+}
+
+/* ---------- Renderers ---------- */
+function renderTiles(el, items) {
+  el.innerHTML = "";
+  for (const m of items.filter(m => !suppressed(m))) {
+    const d = document.createElement("div"); d.className = "tile";
+    const val = m.format === "percent" ? fmtPct(m.value, m.raw) : m.format === "count_of" ? pctOf(m.value, m.denominator) : fmtInt(m.value);
+    let sub = [];
+    if (m.format === "count_of") sub.push(`${fmtInt(m.value)} of ${fmtInt(m.denominator)} respondents`);
+    if (m.format === "percent" && m.denominator) sub.push(`${fmtInt(m.value * m.denominator / 100)} of ${fmtInt(m.denominator)}`);
+    if (m.format === "count" && m.prev !== null && m.value !== m.prev) {
+      const diff = m.value - m.prev;
+      sub.push(`${diff > 0 ? "+" : "−"}${fmtInt(Math.abs(diff))} since ${periodLabel(m.prevPeriod)}`);
+    }
+    if (m.note) sub.push(m.note);
+    d.innerHTML = `<div class="label">${esc(m.metric)}</div><div class="value">${val}</div>` +
+      (sub.length ? `<div class="sub">${esc(sub.join(". "))}</div>` : "");
+    el.appendChild(d);
+  }
+}
+
+function renderBars(el, items, colorFor) {
+  el.innerHTML = "";
+  items.filter(m => !suppressed(m)).forEach((m, i) => {
+    const row = document.createElement("div"); row.className = "bar-row";
+    const nText = m.denominator ? `n = ${fmtInt(m.denominator)}` : "";
+    const showN = el.id !== "access";
+    row.innerHTML =
+      `<div class="bar-label">${esc(m.metric)}${showN && (nText || m.note) ? `<span class="n">${esc([nText, m.note].filter(Boolean).join(". "))}</span>` : ""}</div>
+       <div class="bar-wrap"><div class="bar-track"><div class="bar" style="width:${Math.max(0, Math.min(100, m.value))}%;background:${colorFor(i)}"></div>
+       <span class="bar-hit" tabindex="0" aria-label="${esc(m.metric)}: ${fmtPct(m.value, m.raw)}"></span></div>
+       <div class="bar-value">${fmtPct(m.value, m.raw)}</div></div>`;
+    const tipHtml = `<strong>${esc(m.metric)}</strong>${fmtPct(m.value, m.raw)}` +
+      (m.denominator ? ` (${fmtInt(m.value * m.denominator / 100)} of ${fmtInt(m.denominator)})` : "") +
+      `<br>Reported ${periodLabel(m.period)}`;
+    bindTip(row.querySelector(".bar-hit"), tipHtml);
+    el.appendChild(row);
+  });
+}
+
+const RESP_COLOR = { "yes": "var(--resp-yes)", "maybe": "var(--resp-maybe)", "maybe or unsure": "var(--resp-maybe)", "unsure": "var(--resp-unsure)", "no": "var(--resp-no)" };
+function renderStacks(el, items) {
+  el.innerHTML = "";
+  const groups = [];
+  for (const m of items.filter(m => !suppressed(m))) {
+    let g = groups.find(g => g.metric === m.metric);
+    if (!g) groups.push(g = { metric: m.metric, n: m.denominator, period: m.period, parts: [] });
+    g.parts.push(m);
+  }
+  for (const g of groups) {
+    const total = g.n || g.parts.reduce((a, p) => a + p.value, 0);
+    const positive = g.parts.filter(p => /^(yes|maybe)/i.test(p.category)).reduce((a, p) => a + p.value, 0);
+    const d = document.createElement("div"); d.className = "stack-q";
+    d.innerHTML = `<div class="q">${esc(g.metric)} <span class="n">n = ${fmtInt(total)}</span></div>
+      <div class="stack" role="img" aria-label="${esc(g.metric)}: ${g.parts.map(p => `${p.category} ${pctOf(p.value, total)}`).join(", ")}"></div>
+      <div class="stack-legend"></div>
+      <div class="summary-line">Yes or maybe: <b>${pctOf(positive, total)}</b></div>`;
+    const bar = d.querySelector(".stack"), leg = d.querySelector(".stack-legend");
+    for (const p of g.parts) {
+      const col = RESP_COLOR[p.category.toLowerCase()] || "var(--resp-unsure)";
+      const seg = document.createElement("span"); seg.className = "seg"; seg.tabIndex = 0;
+      seg.style.flex = `${p.value} 0 0`; seg.style.background = col;
+      bindTip(seg, `<strong>${esc(p.category)}</strong>${pctOf(p.value, total)} (${fmtInt(p.value)} of ${fmtInt(total)})`);
+      bar.appendChild(seg);
+      leg.insertAdjacentHTML("beforeend", `<span><span class="sw" style="background:${col}"></span>${esc(p.category)} <b>${pctOf(p.value, total)}</b></span>`);
+    }
+    el.appendChild(d);
+  }
+}
+
+function renderCountBars(el, items) {
+  el.innerHTML = "";
+  const shown = items.filter(m => !suppressed(m));
+  const max = Math.max(...shown.map(m => m.value), 1);
+  for (const m of shown) {
+    const row = document.createElement("div"); row.className = "bar-row";
+    row.innerHTML = `<div class="bar-label">${esc(m.metric)}</div>
+      <div class="bar-wrap"><div class="bar-track"><div class="bar" style="width:${100 * m.value / max}%"></div>
+      <span class="bar-hit" tabindex="0" aria-label="${esc(m.metric)}: ${m.value} of ${m.denominator}"></span></div>
+      <div class="bar-value">${fmtInt(m.value)}</div></div>`;
+    bindTip(row.querySelector(".bar-hit"), `<strong>${esc(m.metric)}</strong>${fmtInt(m.value)} of ${fmtInt(m.denominator)} providers (${pctOf(m.value, m.denominator)})`);
+    el.appendChild(row);
+  }
+}
+
+function renderTable(el, items) {
+  el.innerHTML = `<table><thead><tr><th>Measure</th><th class="num">Value</th><th class="num">n</th><th>Reported</th></tr></thead><tbody>` +
+    items.filter(m => !suppressed(m)).map(m =>
+      `<tr><td>${esc(m.metric)}${m.category ? ": " + esc(m.category) : ""}</td><td class="num">${m.format === "percent" ? fmtPct(m.value, m.raw) : m.format === "count_of" || (m.denominator && m.format === "count") ? `${fmtInt(m.value)} (${pctOf(m.value, m.denominator)})` : fmtInt(m.value)}</td>
+       <td class="num">${m.denominator ? fmtInt(m.denominator) : ""}</td><td>${periodLabel(m.period)}</td></tr>`).join("") +
+    `</tbody></table>`;
+}
+
+function renderPhases(idx) {
+  document.getElementById("phases").innerHTML = PHASES.map((p, i) =>
+    `<li class="${i === idx ? "current" : ""}"${i === idx ? ' aria-current="step"' : ""}>
+       <strong>${p[0]}: ${p[1]}</strong>${p[2]}${i === idx ? '<br><span class="tag">We are here</span>' : ""}</li>`).join("");
+}
+
+/* ---------- Main ---------- */
+(async function () {
+  document.getElementById("min-n").textContent = MIN_N;
+  let rows;
+  try { rows = await loadData(); }
+  catch (e) {
+    document.querySelector("main").insertAdjacentHTML("beforeend", `<p class="error">The data could not be loaded. Please try again later.</p>`);
+    return;
+  }
+  const all = latest(rows);
+  const sec = s => all.filter(m => m.section === s);
+
+  const periods = rows.map(r => r.period).filter(Boolean).sort();
+  if (periods.length) document.getElementById("updated").textContent = `Last updated: ${periodLabel(periods[periods.length - 1])}`;
+
+  const status = sec("status")[0];
+  renderPhases(status ? status.value : 0);
+
+  renderTiles(document.getElementById("engagement"), sec("engagement"));
+  renderStacks(document.getElementById("support"), sec("support"));
+  renderTable(document.getElementById("support-table"), sec("support"));
+  const hcp = sec("hcp_views");
+  if (hcp.length && hcp[0].denominator)
+    document.getElementById("hcp-lede").textContent = `Themes in providers' first reactions to the proposed model (${fmtInt(hcp[0].denominator)} providers answered).`;
+  renderCountBars(document.getElementById("hcp-views"), hcp);
+  renderTable(document.getElementById("hcp-table"), hcp);
+
+  const access = sec("access");
+  const seq = ["var(--seq-1)", "var(--seq-2)", "var(--seq-3)", "var(--seq-4)"];
+  renderBars(document.getElementById("access"), access, i => seq[Math.min(i, seq.length - 1)]);
+  if (access.length && access[0].denominator)
+    document.getElementById("access-note").textContent =
+      `Share of ${fmtInt(access[0].denominator)} rural communities. Preliminary geospatial analysis.`;
+  renderTiles(document.getElementById("disaster"), sec("disaster"));
+  renderTable(document.getElementById("need-table"), [...access, ...sec("disaster")]);
+})();
+</script>
+</body>
+</html>

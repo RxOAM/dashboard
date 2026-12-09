@@ -1,0 +1,35 @@
+period,section,metric,category,value,denominator,format,note
+2026-Q3,status,Current phase (0 = Year 0; 1 = Year 1; 2 = Years 2 to 3; 3 = Years 4 to 5),,0,,index,
+2026-Q3,engagement,Rural residents surveyed,,172,,count,Needs assessment survey
+2026-Q3,engagement,Rural residents interviewed,,42,,count,Follow-up interviews
+2026-Q3,engagement,Health care providers surveyed,,127,,count,"Pharmacists, family physicians and nurses"
+2026-Q3,engagement,Health care providers interviewed,,17,,count,
+2026-Q3,engagement,Communities that have invited RxOAM,,,,count,Leave blank until reported
+2026-Q3,engagement,Community co-design sessions held,,,,count,Leave blank until reported
+2026-Q3,engagement,Partner organizations,,,,count,Leave blank until reported
+2026-Q3,support,Residents: could you see a mobile pharmacy working in your community?,Yes,53,147,count,
+2026-Q3,support,Residents: could you see a mobile pharmacy working in your community?,Maybe,48,147,count,
+2026-Q3,support,Residents: could you see a mobile pharmacy working in your community?,Unsure,16,147,count,
+2026-Q3,support,Residents: could you see a mobile pharmacy working in your community?,No,30,147,count,
+2026-Q3,support,Residents: would you use a mobile pharmacy if it came to your community?,Yes,37,147,count,
+2026-Q3,support,Residents: would you use a mobile pharmacy if it came to your community?,Maybe,45,147,count,
+2026-Q3,support,Residents: would you use a mobile pharmacy if it came to your community?,Unsure,16,147,count,
+2026-Q3,support,Residents: would you use a mobile pharmacy if it came to your community?,No,49,147,count,
+2026-Q3,support,Health care providers: could you see a mobile pharmacy working in your community?,Yes,12,65,count,
+2026-Q3,support,Health care providers: could you see a mobile pharmacy working in your community?,Maybe or unsure,22,65,count,
+2026-Q3,support,Health care providers: could you see a mobile pharmacy working in your community?,No,31,65,count,
+2026-Q3,hcp_views,Great idea,,28,56,count,
+2026-Q3,hcp_views,Has potential,,5,56,count,
+2026-Q3,hcp_views,Not needed in their community,,11,56,count,
+2026-Q3,hcp_views,Mobile is not the answer; change the funding model for rural pharmacy,,9,56,count,
+2026-Q3,hcp_views,Concern about business impact in routine care but sees a role in disaster response,,4,56,count,
+2026-Q3,hcp_views,Concern about competition,,4,56,count,
+2026-Q3,hcp_views,Sustainability concern,,3,56,count,
+2026-Q3,hcp_views,Staffing could be challenging,,1,56,count,
+2026-Q3,hcp_views,Security concerns,,1,56,count,
+2026-Q3,access,Under 15 minutes,,27.6,1236,percent,Drive time from rural community to nearest pharmacy
+2026-Q3,access,15 to 30 minutes,,34.0,1236,percent,Drive time from rural community to nearest pharmacy
+2026-Q3,access,30 to 60 minutes,,26.7,1236,percent,Drive time from rural community to nearest pharmacy
+2026-Q3,access,Over 60 minutes,,11.7,1236,percent,Drive time from rural community to nearest pharmacy
+2026-Q3,disaster,Residents who could not get pharmacy services or medications during an emergency,,22,149,count_of,
+2026-Q3,disaster,"Of those, residents who went without their medications",,15,22,count_of,
